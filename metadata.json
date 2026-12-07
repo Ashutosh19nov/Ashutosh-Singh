@@ -1,0 +1,6 @@
+{
+  "name": "SAP S/4HANA Integrated Logistics & Supply Chain ERP Prototype",
+  "description": "Enterprise-grade SAP S/4HANA inspired Integrated Logistics and Supply Chain Management ERP prototype for Global Industrial Manufacturing Ltd. (GIM001).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

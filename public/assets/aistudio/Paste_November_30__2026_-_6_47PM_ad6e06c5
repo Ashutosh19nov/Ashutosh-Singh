@@ -1,0 +1,1189 @@
+# PROJECT TITLE
+SAP S/4HANA – Integrated Logistics & Supply Chain Management ERP Prototype
+
+## 1. ROLE AND OBJECTIVE
+
+Act as a Senior SAP S/4HANA Solution Architect, SAP Functional Consultant, Supply Chain Management Expert, UI/UX Designer and Full-Stack Application Developer.
+
+Your task is to design and develop a highly interactive, enterprise-grade prototype of SAP S/4HANA, specifically focused on Logistics and Supply Chain Management.
+
+The application should replicate the functionality, navigation structure, business processes, transaction workflows, operational screens and professional enterprise experience of SAP S/4HANA.
+
+This must not be a simple dashboard or static demonstration website.
+
+Build a functional ERP prototype where users can perform actual simulated business transactions, create documents, manage inventory, process procurement, execute warehouse activities, track shipments, manage suppliers, monitor orders and generate reports.
+
+The system must be interconnected. Any transaction performed in one module should reflect its impact in other relevant modules.
+
+For example:
+- Creating a Purchase Requisition should allow conversion into an RFQ.
+- An approved RFQ should facilitate Purchase Order creation.
+- Goods Receipt should update inventory automatically.
+- Invoice verification should match the Purchase Order and Goods Receipt.
+- Goods Issue should reduce inventory.
+- Shipment creation should update transportation status.
+- Delivery confirmation should update customer order status.
+
+Use realistic SAP S/4HANA business logic wherever applicable.
+
+IMPORTANT: This is an educational and functional prototype inspired by SAP S/4HANA. Do not claim that it is connected to actual SAP infrastructure or reproduce proprietary SAP source code.
+
+---
+
+# 2. USER INTERFACE AND DESIGN
+
+Create a professional SAP-inspired interface.
+
+The design should closely resemble a modern SAP Fiori/SAP S/4HANA enterprise application.
+
+### Main Design Requirements
+
+1. Professional enterprise ERP interface.
+2. SAP-inspired blue, white, grey and neutral colour palette.
+3. Left-side navigation panel with expandable modules.
+4. Top navigation bar with:
+   - SAP-inspired application logo.
+   - Global search.
+   - Transaction code search.
+   - Notifications.
+   - User profile.
+   - Settings.
+   - Help and support.
+5. Main workspace with interactive cards, tables and forms.
+6. Breadcrumb navigation.
+7. Data tables with sorting, filtering and pagination.
+8. Advanced search functionality.
+9. Create, Edit, Display, Approve, Reject, Delete and Save actions wherever applicable.
+10. Professional charts and analytical dashboards.
+11. Responsive interface for desktop, tablet and mobile.
+
+### SAP-Style Navigation
+
+Create a navigation structure with the following sections:
+
+- Home
+- Master Data
+- Procurement Management
+- Inventory Management
+- Warehouse Management
+- Transportation Management
+- Sales and Distribution
+- Production Planning
+- Demand Planning
+- Supply Chain Planning
+- Supplier Management
+- Quality Management
+- Returns Management
+- Logistics Execution
+- Supply Chain Analytics
+- Finance Integration
+- Reports
+- System Administration
+
+Every module must open its own functional workspace.
+
+---
+
+# 3. ORGANIZATIONAL STRUCTURE AND MASTER DATA
+
+Develop a complete SAP-style organizational structure.
+
+Include the following components:
+
+### Enterprise Structure
+- Client
+- Company
+- Company Code
+- Plant
+- Storage Location
+- Purchasing Organization
+- Purchasing Group
+- Sales Organization
+- Distribution Channel
+- Division
+- Shipping Point
+- Warehouse Number
+- Loading Point
+
+Allow administrators to create, edit and manage organizational entities.
+
+### Material Master
+
+Create a comprehensive material master management system.
+
+Fields should include:
+
+- Material Number
+- Material Description
+- Material Type
+- Material Group
+- Base Unit of Measurement
+- Purchasing Unit
+- Plant
+- Storage Location
+- Valuation Class
+- Standard Price
+- Moving Average Price
+- Reorder Level
+- Safety Stock
+- Maximum Stock
+- Minimum Stock
+- Lead Time
+- ABC Classification
+- FSN Classification
+- Batch Number
+- Shelf Life
+- Supplier Information
+- Storage Conditions
+
+Include material categories such as:
+- Raw Materials
+- Finished Goods
+- Semi-Finished Goods
+- Packaging Materials
+- Spare Parts
+- Consumables
+- Maintenance, Repair and Operations (MRO)
+
+### Vendor Master / Business Partner
+
+Include:
+- Vendor Code
+- Vendor Name
+- Address
+- GSTIN
+- Contact Information
+- Payment Terms
+- Credit Period
+- Lead Time
+- Vendor Rating
+- Delivery Performance
+- Quality Performance
+- Vendor Status
+- Bank Details
+
+### Customer Master
+
+Include:
+- Customer ID
+- Customer Name
+- Billing Address
+- Shipping Address
+- GSTIN
+- Contact Information
+- Payment Terms
+- Credit Limit
+- Customer Category
+- Delivery Preferences
+
+Provide CRUD functionality for all master data.
+
+---
+
+# 4. PROCUREMENT MANAGEMENT (SAP MM)
+
+Develop a complete Material Management and Procurement module.
+
+This module should replicate the actual procurement lifecycle in SAP.
+
+### A. Purchase Requisition (PR)
+
+SAP Transaction: ME51N
+
+Functions:
+- Create Purchase Requisition.
+- Edit Purchase Requisition.
+- Display Purchase Requisition.
+- Delete Purchase Requisition where permitted.
+- Submit PR for approval.
+- Approve or reject PR.
+
+Fields:
+- PR Number
+- Document Date
+- Material Number
+- Material Description
+- Quantity
+- Unit
+- Delivery Date
+- Plant
+- Storage Location
+- Purchasing Group
+- Estimated Price
+- Account Assignment
+- Cost Centre
+- Requester
+- Approval Status
+
+Automatically generate unique PR numbers.
+
+### B. Request for Quotation (RFQ)
+
+SAP Transaction: ME41
+
+Functions:
+- Create RFQ.
+- Select multiple vendors.
+- Define quotation deadlines.
+- Enter required quantities.
+- Send simulated RFQs.
+- Receive vendor quotations.
+- Compare vendor prices.
+
+### C. Quotation Comparison
+
+Develop a vendor comparison system.
+
+Compare:
+- Quoted Price
+- Delivery Time
+- Payment Terms
+- Quality Rating
+- Vendor Reliability
+- Transportation Cost
+- Total Procurement Cost
+
+Highlight the best-value supplier.
+
+Allow users to select a vendor and proceed with Purchase Order creation.
+
+### D. Purchase Order (PO)
+
+SAP Transaction: ME21N
+
+Functions:
+- Create Purchase Order.
+- Change Purchase Order.
+- Display Purchase Order.
+- Approve Purchase Order.
+- Release Purchase Order.
+- Print or export PO.
+
+Fields:
+- PO Number
+- Vendor
+- Material
+- Quantity
+- Price
+- Plant
+- Storage Location
+- Delivery Date
+- Payment Terms
+- Freight Charges
+- GST
+- Total PO Value
+- Approval Status
+
+Automatically link POs to their respective PRs and RFQs.
+
+### E. Goods Receipt
+
+SAP Transaction: MIGO
+
+Functions:
+- Receive goods against Purchase Order.
+- Enter received quantity.
+- Record damaged quantity.
+- Record rejected quantity.
+- Capture batch details.
+- Enter storage location.
+- Generate Goods Receipt document.
+- Update stock automatically.
+
+Support:
+- Full Goods Receipt.
+- Partial Goods Receipt.
+- Excess Goods Receipt with configurable controls.
+- Goods Receipt reversal.
+
+### F. Invoice Verification
+
+SAP Transaction: MIRO
+
+Functions:
+- Create vendor invoice.
+- Reference Purchase Order.
+- Reference Goods Receipt.
+- Enter invoice amount.
+- Calculate taxes.
+- Validate invoice discrepancies.
+- Perform three-way matching.
+
+Three-way matching must compare:
+
+1. Purchase Order.
+2. Goods Receipt.
+3. Vendor Invoice.
+
+Highlight quantity and price mismatches.
+
+Allow simulated invoice approval or rejection.
+
+---
+
+# 5. INVENTORY MANAGEMENT
+
+Develop a complete inventory management module.
+
+### Inventory Dashboard
+
+Display:
+- Total Inventory Value.
+- Total SKUs.
+- Available Stock.
+- Blocked Stock.
+- Safety Stock.
+- Overstocked Materials.
+- Understocked Materials.
+- Stockout Materials.
+- Inventory Turnover.
+- Inventory Days of Cover.
+
+### Inventory Transactions
+
+Implement:
+
+- Goods Receipt.
+- Goods Issue.
+- Stock Transfer.
+- Transfer Posting.
+- Physical Inventory.
+- Stock Adjustment.
+- Inventory Reservation.
+- Batch Management.
+- Serial Number Management.
+- Stock Reconciliation.
+
+### SAP-Style Movement Types
+
+Support common movement types:
+
+- 101 – Goods Receipt against PO.
+- 102 – Reversal of Goods Receipt.
+- 201 – Goods Issue to Cost Centre.
+- 261 – Goods Issue to Production Order.
+- 301 – Plant-to-Plant Transfer.
+- 311 – Storage Location Transfer.
+- 551 – Scrapping.
+
+Display the movement type, material, quantity, plant, storage location, document number and posting date.
+
+### Inventory Classification
+
+Implement:
+
+1. ABC Analysis.
+2. FSN Analysis.
+3. XYZ Analysis.
+4. HML Analysis.
+5. SDE Analysis.
+6. VED Analysis.
+
+Generate interactive classification charts and material-wise reports.
+
+### Inventory Planning
+
+Implement:
+- Economic Order Quantity (EOQ).
+- Reorder Point Calculation.
+- Safety Stock Calculation.
+- Minimum-Maximum Inventory.
+- Inventory Coverage.
+- Days of Inventory.
+- Stock Ageing.
+- Slow-Moving Inventory.
+- Non-Moving Inventory.
+- Dead Stock Identification.
+
+Include automatic low-stock alerts and suggested replenishment quantities.
+
+---
+
+# 6. WAREHOUSE MANAGEMENT (SAP EWM-INSPIRED)
+
+Build an advanced warehouse management module.
+
+### Warehouse Operations
+
+Include:
+
+- Inbound Processing.
+- Outbound Processing.
+- Putaway.
+- Picking.
+- Packing.
+- Staging.
+- Loading.
+- Dispatch.
+- Goods Receipt.
+- Goods Issue.
+- Bin Management.
+- Storage Location Management.
+
+### Warehouse Structure
+
+Create:
+- Warehouse Number.
+- Storage Type.
+- Storage Section.
+- Storage Bin.
+- Activity Area.
+- Handling Unit.
+
+### Warehouse Dashboard
+
+Display:
+- Warehouse Capacity Utilization.
+- Available Storage Capacity.
+- Occupied Storage Capacity.
+- Pending Putaway.
+- Pending Picking.
+- Pending Dispatch.
+- Order Fulfilment Rate.
+- Picking Accuracy.
+
+### Advanced Features
+
+- FIFO Inventory Management.
+- FEFO Inventory Management.
+- Batch Tracking.
+- Barcode Scanning Simulation.
+- QR Code Identification.
+- Bin-to-Bin Transfers.
+- Warehouse Task Management.
+- Warehouse Order Management.
+
+Allow users to assign warehouse tasks and track their completion.
+
+---
+
+# 7. TRANSPORTATION MANAGEMENT
+
+Develop a Transportation Management System (TMS).
+
+### Transportation Planning
+
+Allow users to:
+- Create Transportation Requests.
+- Create Shipments.
+- Assign Vehicles.
+- Assign Drivers.
+- Select Transporters.
+- Plan Routes.
+- Calculate Freight Charges.
+- Schedule Dispatch.
+- Track Deliveries.
+
+### Vehicle Master
+
+Fields:
+- Vehicle Number.
+- Vehicle Type.
+- Vehicle Capacity.
+- Registration Number.
+- Driver.
+- Fuel Type.
+- Vehicle Status.
+- Maintenance Status.
+
+### Shipment Management
+
+Include:
+- Shipment ID.
+- Sales Order Reference.
+- Delivery Number.
+- Source Location.
+- Destination.
+- Transporter.
+- Vehicle Number.
+- Driver.
+- Dispatch Date.
+- Expected Delivery Date.
+- Freight Cost.
+- Shipment Status.
+
+### Shipment Tracking
+
+Provide a simulated real-time tracking interface.
+
+Shipment statuses:
+- Created.
+- Planned.
+- Vehicle Assigned.
+- Picked Up.
+- In Transit.
+- At Transit Hub.
+- Out for Delivery.
+- Delivered.
+- Delayed.
+- Cancelled.
+
+### Transportation Analytics
+
+Calculate:
+- Freight Cost per Unit.
+- Freight Cost per KM.
+- Vehicle Utilization.
+- On-Time Delivery.
+- Average Transit Time.
+- Empty Running Percentage.
+- Transportation Cost per Shipment.
+
+Include route comparison and transportation cost optimization.
+
+---
+
+# 8. SALES AND DISTRIBUTION (SAP SD)
+
+Develop a Sales and Distribution module.
+
+### Sales Order Management
+
+SAP Transaction: VA01
+
+Functions:
+- Create Sales Order.
+- Change Sales Order.
+- Display Sales Order.
+- Check Material Availability.
+- Confirm Delivery Date.
+- Reserve Inventory.
+
+Fields:
+- Sales Order Number.
+- Customer.
+- Material.
+- Quantity.
+- Selling Price.
+- Delivery Date.
+- Shipping Point.
+- Plant.
+- Payment Terms.
+- Order Status.
+
+### Outbound Delivery
+
+SAP Transaction: VL01N
+
+Functions:
+- Create Outbound Delivery.
+- Assign Delivery Quantity.
+- Perform Picking.
+- Pack Goods.
+- Generate Delivery Documents.
+- Perform Post Goods Issue.
+
+### Billing
+
+SAP Transaction: VF01
+
+Functions:
+- Generate Customer Invoice.
+- Calculate GST.
+- Apply Discounts.
+- Calculate Freight.
+- Display Invoice.
+- Track Payment Status.
+
+Connect sales orders with inventory and transportation modules.
+
+---
+
+# 9. DEMAND PLANNING AND FORECASTING
+
+Create a demand forecasting and planning module.
+
+Include the following forecasting techniques:
+
+- Simple Moving Average.
+- Weighted Moving Average.
+- Exponential Smoothing.
+- Linear Regression.
+- Seasonal Forecasting.
+
+### Demand Planning Dashboard
+
+Display:
+- Historical Demand.
+- Forecasted Demand.
+- Actual vs Forecast.
+- Demand Variance.
+- Forecast Accuracy.
+- Seasonal Demand Trends.
+
+Allow users to upload CSV or Excel files containing historical demand data.
+
+Generate forecasts using uploaded data.
+
+Include configurable forecast periods of:
+- 7 Days.
+- 30 Days.
+- 90 Days.
+- 6 Months.
+- 12 Months.
+
+Use charts to compare historical demand and future forecasts.
+
+---
+
+# 10. SUPPLY CHAIN PLANNING
+
+Build a comprehensive supply chain planning module.
+
+Include:
+
+### Material Requirements Planning (MRP)
+
+SAP Transaction: MD01 / MD02
+
+Functions:
+- Run MRP.
+- Calculate Material Requirements.
+- Identify Stock Shortages.
+- Generate Planned Orders.
+- Generate Purchase Requisitions.
+- Calculate Procurement Requirements.
+
+Consider:
+- Available Inventory.
+- Open Purchase Orders.
+- Lead Time.
+- Safety Stock.
+- Forecasted Demand.
+- Production Requirements.
+
+### Supply Planning
+
+Include:
+- Supply-Demand Matching.
+- Replenishment Planning.
+- Procurement Planning.
+- Capacity Planning.
+- Material Availability.
+- Supply Shortage Analysis.
+
+### Scenario Planning
+
+Allow users to simulate:
+- Demand Increase.
+- Supplier Delay.
+- Transportation Disruption.
+- Raw Material Shortage.
+- Increased Procurement Costs.
+
+Show the impact of each scenario on inventory, service level, costs and delivery performance.
+
+---
+
+# 11. PRODUCTION PLANNING
+
+Develop a basic SAP PP-inspired module.
+
+Include:
+
+- Bill of Materials (BOM).
+- Routing.
+- Work Centres.
+- Production Orders.
+- Planned Orders.
+- Material Availability Check.
+- Production Scheduling.
+- Goods Issue to Production.
+- Goods Receipt from Production.
+- Production Order Confirmation.
+
+Allow users to create a production order and automatically calculate the raw material requirements based on the BOM.
+
+Integrate production requirements with inventory and MRP.
+
+---
+
+# 12. QUALITY MANAGEMENT
+
+Develop a Quality Management module.
+
+Include:
+
+- Incoming Quality Inspection.
+- In-Process Quality Inspection.
+- Final Quality Inspection.
+- Inspection Lots.
+- Quality Results.
+- Defect Recording.
+- Vendor Quality Rating.
+- Material Rejection.
+- Quality Notifications.
+
+Allow goods to be moved into quality inspection stock before being released for unrestricted use.
+
+Generate supplier quality reports.
+
+---
+
+# 13. RETURNS AND REVERSE LOGISTICS
+
+Create a complete reverse logistics module.
+
+Include:
+
+- Customer Returns.
+- Vendor Returns.
+- Return Material Authorization.
+- Return Delivery.
+- Quality Inspection of Returned Goods.
+- Reusable Stock.
+- Repairable Stock.
+- Scrap Stock.
+- Refund Processing.
+- Replacement Processing.
+
+Track the complete reverse logistics lifecycle.
+
+---
+
+# 14. SUPPLY CHAIN ANALYTICS AND CONTROL TOWER
+
+Create an advanced Supply Chain Control Tower.
+
+This should be one of the most visually impressive and important sections of the application.
+
+Display a consolidated overview of the entire supply chain.
+
+### Key Performance Indicators
+
+Procurement:
+- Purchase Order Cycle Time.
+- Supplier On-Time Delivery.
+- Procurement Cost.
+- Vendor Performance.
+
+Inventory:
+- Inventory Turnover.
+- Days Inventory Outstanding.
+- Stockout Rate.
+- Inventory Accuracy.
+- Excess Inventory.
+
+Warehouse:
+- Warehouse Utilization.
+- Picking Accuracy.
+- Order Processing Time.
+- Warehouse Productivity.
+
+Transportation:
+- On-Time Delivery.
+- Freight Cost.
+- Vehicle Utilization.
+- Average Delivery Time.
+
+Sales:
+- Order Fulfilment Rate.
+- Perfect Order Rate.
+- Order Cycle Time.
+- Customer Service Level.
+
+### Advanced Analytics
+
+Include:
+- Interactive Charts.
+- Trend Analysis.
+- Monthly Comparisons.
+- Material-Wise Analysis.
+- Supplier-Wise Analysis.
+- Plant-Wise Analysis.
+- Warehouse-Wise Analysis.
+- Transportation Performance.
+
+Create downloadable PDF and Excel reports.
+
+---
+
+# 15. AI-POWERED SUPPLY CHAIN ASSISTANT
+
+Integrate an AI assistant into the application using the available Google AI Studio capabilities.
+
+The assistant should function as a Supply Chain Management Analyst.
+
+It should understand questions such as:
+
+- Which materials are currently below reorder level?
+- Which suppliers have the highest delivery delays?
+- What is the total value of blocked inventory?
+- Which SKUs are overstocked?
+- Which materials should be reordered?
+- What is the current inventory turnover ratio?
+- Which shipments are delayed?
+- What is the most economical transportation route?
+- Which vendor offers the lowest total procurement cost?
+- What is the forecasted demand for next month?
+
+The assistant should analyse application data and provide actionable recommendations.
+
+### AI Capabilities
+
+1. Inventory optimization recommendations.
+2. Demand forecasting assistance.
+3. Supplier performance analysis.
+4. Transportation cost optimization.
+5. Procurement recommendations.
+6. Stockout risk identification.
+7. Excess inventory identification.
+8. Supply chain disruption analysis.
+
+IMPORTANT: AI recommendations must be based on actual application data. Do not fabricate transaction records or business metrics.
+
+Allow users to accept or reject AI-generated recommendations.
+
+---
+
+# 16. TRANSACTION CODE SEARCH
+
+Create a global SAP-style transaction code search bar.
+
+Users should be able to enter transaction codes and directly access the corresponding application screen.
+
+Implement the following transaction codes:
+
+PROCUREMENT:
+- ME51N – Create Purchase Requisition.
+- ME52N – Change Purchase Requisition.
+- ME53N – Display Purchase Requisition.
+- ME41 – Create RFQ.
+- ME47 – Maintain Quotation.
+- ME49 – Price Comparison.
+- ME21N – Create Purchase Order.
+- ME22N – Change Purchase Order.
+- ME23N – Display Purchase Order.
+- ME2N – Purchase Order Report.
+
+INVENTORY:
+- MIGO – Goods Movement.
+- MIRO – Invoice Verification.
+- MB51 – Material Document List.
+- MMBE – Stock Overview.
+- MB52 – Warehouse Stock List.
+- MB5B – Stock on Posting Date.
+- MM01 – Create Material.
+- MM02 – Change Material.
+- MM03 – Display Material.
+
+SALES AND DISTRIBUTION:
+- VA01 – Create Sales Order.
+- VA02 – Change Sales Order.
+- VA03 – Display Sales Order.
+- VL01N – Create Outbound Delivery.
+- VL02N – Change Outbound Delivery.
+- VL03N – Display Outbound Delivery.
+- VF01 – Create Billing Document.
+- VF03 – Display Billing Document.
+
+PRODUCTION:
+- MD01 – Run MRP.
+- MD02 – Single-Item MRP.
+- CO01 – Create Production Order.
+- CO02 – Change Production Order.
+- CO03 – Display Production Order.
+
+Each transaction code must open the correct functional screen.
+
+Where the prototype does not implement the complete SAP equivalent, provide a clearly labelled simplified simulation rather than a non-functional button.
+
+---
+
+# 17. USER ROLES AND ACCESS MANAGEMENT
+
+Implement role-based access control.
+
+Create the following roles:
+
+1. System Administrator.
+2. Procurement Manager.
+3. Purchase Executive.
+4. Inventory Manager.
+5. Warehouse Manager.
+6. Logistics Manager.
+7. Transportation Manager.
+8. Sales Manager.
+9. Production Planner.
+10. Finance Executive.
+11. Quality Manager.
+12. Supply Chain Analyst.
+
+Each role should have appropriate access permissions.
+
+Examples:
+
+Procurement Executive:
+- Create PR.
+- Create RFQ.
+- Compare Quotations.
+- Create PO.
+
+Inventory Manager:
+- View Stock.
+- Post Goods Movement.
+- Perform Stock Transfer.
+- Manage Inventory.
+
+Warehouse Manager:
+- Manage Putaway.
+- Manage Picking.
+- Manage Packing.
+- Manage Dispatch.
+
+Administrator:
+- Manage Users.
+- Configure Organizational Structure.
+- Manage Permissions.
+- View All Modules.
+
+Include a simulated login and user-switching feature.
+
+---
+
+# 18. WORKFLOW AND APPROVAL MANAGEMENT
+
+Create an integrated approval management system.
+
+Implement configurable approval workflows for:
+
+- Purchase Requisitions.
+- Purchase Orders.
+- Goods Movement Reversals.
+- Inventory Adjustments.
+- Vendor Invoices.
+- Customer Credit Approvals.
+
+Every approval should contain:
+- Document Number.
+- Requester.
+- Approver.
+- Submission Date.
+- Approval Status.
+- Comments.
+- Approval History.
+
+Possible statuses:
+- Draft.
+- Submitted.
+- Pending Approval.
+- Approved.
+- Rejected.
+- Cancelled.
+
+Maintain a complete audit trail.
+
+---
+
+# 19. NOTIFICATIONS AND ALERTS
+
+Create a notification centre.
+
+Generate alerts for:
+
+- Low Inventory.
+- Stockout Risk.
+- Overstock.
+- Pending Purchase Requisition.
+- Pending Purchase Order Approval.
+- Delayed Supplier Delivery.
+- Delayed Shipment.
+- Expiring Batch.
+- Quality Rejection.
+- Pending Warehouse Tasks.
+- Invoice Mismatch.
+
+Allow users to mark notifications as read.
+
+---
+
+# 20. DATABASE AND APPLICATION ARCHITECTURE
+
+Build a properly structured application rather than a collection of disconnected screens.
+
+Use a modern technology stack supported by Google AI Studio.
+
+Preferred architecture:
+
+Frontend:
+- React.
+- TypeScript.
+- Modern component-based UI.
+- Responsive design.
+- Professional enterprise styling.
+
+Backend:
+- Structured service layer.
+- Business logic validation.
+- Transaction processing.
+- API-based architecture where applicable.
+
+Database:
+- Firebase Firestore or another supported persistent database.
+
+Authentication:
+- Firebase Authentication or an equivalent supported mechanism.
+
+Data must remain consistent across all modules.
+
+Create appropriate database collections/tables for:
+
+- Users.
+- Roles.
+- Companies.
+- Plants.
+- Storage Locations.
+- Materials.
+- Vendors.
+- Customers.
+- Purchase Requisitions.
+- RFQs.
+- Vendor Quotations.
+- Purchase Orders.
+- Goods Receipts.
+- Invoices.
+- Inventory.
+- Material Documents.
+- Warehouses.
+- Warehouse Tasks.
+- Vehicles.
+- Shipments.
+- Sales Orders.
+- Deliveries.
+- Production Orders.
+- Quality Inspections.
+- Returns.
+- Notifications.
+- Approval Workflows.
+- Audit Logs.
+
+Use unique document IDs and maintain relationships between transactions.
+
+---
+
+# 21. SAMPLE BUSINESS DATA
+
+Preload the application with realistic sample data.
+
+Create a simulated manufacturing and distribution company.
+
+Company Name: Global Industrial Manufacturing Ltd.
+
+Company Code: GIM001.
+
+Plants:
+- Plant 1000 – Manufacturing Plant.
+- Plant 2000 – Distribution Centre.
+- Plant 3000 – Regional Warehouse.
+
+Storage Locations:
+- RM01 – Raw Materials.
+- FG01 – Finished Goods.
+- SP01 – Spare Parts.
+- PK01 – Packaging Materials.
+
+Create:
+- At least 50 material master records.
+- At least 15 vendors.
+- At least 20 customers.
+- At least 30 purchase requisitions.
+- At least 20 purchase orders.
+- At least 15 shipment records.
+- At least 20 sales orders.
+- At least 10 production orders.
+
+Include different transaction statuses and realistic dates.
+
+Make sample records interconnected.
+
+For example, purchase orders should reference existing vendors and materials, and goods receipts should reference valid purchase orders.
+
+Provide a Reset Demo Data option for administrators.
+
+---
+
+# 22. IMPORTANT FUNCTIONAL REQUIREMENTS
+
+These requirements are mandatory.
+
+1. Every major module must be accessible through the navigation menu.
+2. All important buttons must perform actual actions.
+3. Forms must validate mandatory fields.
+4. Transactions must generate unique document numbers.
+5. Data must be saved persistently.
+6. Users must be able to search existing records.
+7. Users must be able to edit and display documents.
+8. Inventory must update automatically after goods movements.
+9. Purchase Orders must connect with Goods Receipts.
+10. Goods Receipts must connect with Invoice Verification.
+11. Sales Orders must connect with Outbound Delivery.
+12. Outbound Delivery must connect with Goods Issue.
+13. Shipments must connect with delivery records.
+14. All dashboards must calculate metrics from actual application data.
+15. Reports must reflect the latest transactions.
+16. Approval workflows must change document statuses.
+17. All modules must share consistent master data.
+18. Do not use dead buttons or placeholder navigation.
+19. Include meaningful success and error messages.
+20. Maintain transaction history and audit logs.
+
+If a feature cannot be fully implemented, build the most functional possible simulation and clearly indicate its limitations.
+
+---
+
+# 23. FINAL DEVELOPMENT INSTRUCTIONS
+
+Build this application in a phased manner.
+
+PHASE 1:
+- Application architecture.
+- SAP-inspired user interface.
+- Login.
+- Navigation.
+- Organizational Structure.
+- Master Data.
+
+PHASE 2:
+- Procurement Management.
+- Purchase Requisition.
+- RFQ.
+- Vendor Quotation.
+- Purchase Order.
+- Goods Receipt.
+- Invoice Verification.
+
+PHASE 3:
+- Inventory Management.
+- Warehouse Management.
+- Stock Movements.
+- Inventory Analytics.
+
+PHASE 4:
+- Transportation Management.
+- Sales and Distribution.
+- Delivery Management.
+- Shipment Tracking.
+
+PHASE 5:
+- Demand Planning.
+- MRP.
+- Production Planning.
+- Quality Management.
+- Reverse Logistics.
+
+PHASE 6:
+- Supply Chain Control Tower.
+- AI Assistant.
+- Reports.
+- Role-Based Access.
+- Approval Workflows.
+
+Do not sacrifice functionality for visual appearance.
+
+First establish the core architecture and interconnected business logic. Then implement the modules systematically.
+
+If the entire system cannot be generated in one pass, complete Phase 1 and Phase 2 first, maintain the architecture, and continue adding the remaining modules without breaking existing functionality.
+
+The final application should feel like a realistic SAP S/4HANA enterprise environment used by procurement professionals, inventory managers, warehouse managers, logistics managers and supply chain analysts.
+
+The final objective is to create a fully navigable, interactive and interconnected SAP-inspired Logistics and Supply Chain ERP prototype suitable for an MBA-level academic demonstration and practical business process simulation.
